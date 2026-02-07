@@ -1,5 +1,5 @@
-    import {cart} from '../data/cart.js';
-    import {products} from '../data/products.js'
+    import {cart, addToCart} from '../data/cart.js';
+    import {products} from '../data/products.js';
     
     let productsHTML = '';
 
@@ -61,46 +61,37 @@ document.querySelector('.js-products-grid')
 
     let messageTimeout;
 
-document.querySelectorAll('.js-add-to-cart')
- .forEach((button) => {
-    button.addEventListener('click', () => {
-        const productId = button.dataset.productId;
-
-        let matchingItem;
-
-        cart.forEach((item) => {
-            if(productId === item.productId){
-                matchingItem = item;
-            }
-        });
-
-        if(matchingItem){
-            matchingItem.quantity +=  Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
-        }
-        else {
-            cart.push({
-            productId: productId,
-            quantity: Number(document.querySelector(`.js-quantity-selector-${productId}`).value)
-        })
-        }
-
+    
+    function updateCartQuantity(){
         let cartQuantity = 0;
 
-        cart.forEach((item) => {
-            cartQuantity += item.quantity;
+        cart.forEach((cartItem) => {
+            cartQuantity += cartItem.quantity;
         })
 
         document.querySelector('.js-cart-quantity')
         .innerHTML = cartQuantity;
 
+    }
+
+document.querySelectorAll('.js-add-to-cart')
+ .forEach((button) => {
+    button.addEventListener('click', () => {
+        const productId = button.dataset.productId;
+
+        addToCart(productId);
+        updateCartQuantity();
+
+
+        
         document.getElementById(`js-added-to-cart-${productId}`)
          .classList.add("added-message");
-
-         clearTimeout(messageTimeout);
-      messageTimeout = setTimeout(() => {
-            document.getElementById(`js-added-to-cart-${productId}`)
-            .classList.remove("added-message");
-      }, 2000);         
+        clearTimeout(messageTimeout);
+            messageTimeout = setTimeout(() => {
+                    document.getElementById(`js-added-to-cart-${productId}`)
+                    .classList.remove("added-message");
+            }, 2000);   
+        
          
     })
  })
