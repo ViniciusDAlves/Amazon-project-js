@@ -1,6 +1,8 @@
 import {cart, removeFromCart} from '../data/cart.js';
 import {products} from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
+import { updateCartQuantity } from './amazon.js';
+
 
 let cartSummaryHTML = '';
 
@@ -29,7 +31,7 @@ cart.forEach((cartItem) => {
 
                 <div class="cart-item-details">
                     <div class="product-name">
-                    ${matchingProduct.name}}
+                    ${matchingProduct.name}
                     </div>
                     <div class="product-price">
                     ${formatCurrency(matchingProduct.priceCents)}
@@ -95,20 +97,46 @@ cart.forEach((cartItem) => {
             </div>
     `;
 
+         
    
-})
+});
 
-document.querySelector('.js-order-summary')
-     .innerHTML = cartSummaryHTML;
+    //para renderizar o numero de itens no header do checkout  
+     
+     function updateCheckoutQuantity() {
+     const checkoutQuantity = updateCartQuantity();
+
+     const checkoutElement = document.querySelector('.js-update-checkout-quantity');
+
+        if (checkoutElement) {
+        checkoutElement.innerHTML = `${checkoutQuantity} items`;
+        }
+    };
+    
+    updateCheckoutQuantity();
+   
+
+    document.querySelector('.js-order-summary')
+         .innerHTML = cartSummaryHTML;
 
 
 
-     document.querySelectorAll('.js-delete-link').forEach((link) => {
+    document.querySelectorAll('.js-delete-link').forEach((link) => {
         link.addEventListener('click', () => {
             const productId = link.dataset.productId;
             removeFromCart(productId);  
             
             const container = document.querySelector(`.js-cart-container-${productId}`);
             container.remove();
+            updateCheckoutQuantity(); 
         });
      });
+
+    
+   
+    
+
+     
+     
+
+     
