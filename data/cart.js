@@ -14,6 +14,7 @@ function saveToStorage(){
     localStorage.setItem('cart', JSON.stringify(cart))
 }
 
+//função para adicionar um item ao carrinho
 export function addToCart(productId){
         let matchingItem;
 
@@ -33,8 +34,10 @@ export function addToCart(productId){
         })
         }
         saveToStorage();
-    }
+    };
 
+
+    //função para remover um item do carrinho
     export function removeFromCart(productId) {
         const newCart = [];
 
@@ -47,4 +50,26 @@ export function addToCart(productId){
         cart = newCart;
 
         saveToStorage();
-    }
+    };
+
+    //função para modificar quantidade de itens a partir da botão update
+    export function updateCheckoutCart(productId){
+        let matchingItem;
+
+        cart.forEach((cartItem) => {
+            if(productId === cartItem.productId){
+                matchingItem = cartItem;
+            }
+        });
+
+        if(matchingItem){
+            matchingItem.quantity = Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
+        }
+        else {
+            cart.push({
+            productId: productId,
+            quantity: Number(document.querySelector(`.js-quantity-selector-${productId}`).value)
+        });
+        }
+        saveToStorage();
+    };

@@ -4,7 +4,7 @@
     
     let productsHTML = '';
     updateCartQuantity(); 
-    
+
 products.forEach((product) => {
     productsHTML += `
         <div class="product-container">
@@ -66,7 +66,7 @@ if (productsGrid) {
 
     let messageTimeout;
 
-    
+    //funcao para atualizar qunatidade no carrinho
     export function updateCartQuantity(){
     let cartQuantity = 0;
 

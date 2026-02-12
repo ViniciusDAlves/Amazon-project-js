@@ -1,4 +1,4 @@
-import {cart, removeFromCart} from '../data/cart.js';
+import {cart, removeFromCart, updateCheckoutCart} from '../data/cart.js';
 import {products} from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 import { updateCartQuantity } from './amazon.js';
@@ -38,11 +38,13 @@ cart.forEach((cartItem) => {
                     </div>
                     <div class="product-quantity">
                     <span>
-                        Quantity: <span class="quantity-label">${cartItem.quantity}</span>
+                        Quantity: <span class="quantity-label is-editing-quantity">${cartItem.quantity}</span>
                     </span>
-                    <span class="update-quantity-link link-primary">
+                    <span class="update-quantity-link link-primary js-update-link is-editing-quantity" data-product-id= "${matchingProduct.id}">
                         Update
                     </span>
+                    <input type="number" class="quantity-input js-quantity-selector-${productId}">
+                    <span class="save-quantity-link link-primary js-save-link" data-product-id= "${matchingProduct.id}" ">Save</span>
                     <span class="delete-quantity-link link-primary js-delete-link" data-product-id= "${matchingProduct.id}">
                         Delete
                     </span>
@@ -103,7 +105,7 @@ cart.forEach((cartItem) => {
 
     //para renderizar o numero de itens no header do checkout  
      
-     function updateCheckoutQuantity() {
+     function updateCheckoutHeader() {
      const checkoutQuantity = updateCartQuantity();
 
      const checkoutElement = document.querySelector('.js-update-checkout-quantity');
@@ -113,14 +115,14 @@ cart.forEach((cartItem) => {
         }
     };
     
-    updateCheckoutQuantity();
+    updateCheckoutHeader();
    
 
     document.querySelector('.js-order-summary')
          .innerHTML = cartSummaryHTML;
 
 
-
+    // Para usar funcionalidade Delete
     document.querySelectorAll('.js-delete-link').forEach((link) => {
         link.addEventListener('click', () => {
             const productId = link.dataset.productId;
@@ -128,12 +130,46 @@ cart.forEach((cartItem) => {
             
             const container = document.querySelector(`.js-cart-container-${productId}`);
             container.remove();
-            updateCheckoutQuantity(); 
+            updateCheckoutHeader(); 
         });
      });
 
+
+     // Para usar funcionalidade Update
+     document.querySelectorAll('.js-update-link').forEach((link) => {
+        link.addEventListener('click', () => {
+            const productId = link.dataset.productId;
+
+            const container = document.querySelector(`.js-cart-container-${productId}`);
+            if(container){
+                container.classList.add('is-editing-quantity');
+            };
+        })
+     });
     
-   
+
+     // Para voltar ao normal após clicar em save e atualizar o label da quantidade
+     document.querySelectorAll('.js-save-link').forEach((link) => {
+        link.addEventListener('click', () => {
+            const productId = link.dataset.productId;
+
+            updateCheckoutCart(productId);
+            updateCheckoutHeader();
+            const input = document.querySelector(`.js-quantity-selector-${productId}`);
+            const newQuantity = Number(input.value);
+            const quantityLabel = document.querySelector(`.js-cart-container-${productId} .quantity-label`);
+
+            quantityLabel.innerHTML = newQuantity;
+                
+
+            const container = document.querySelector(`.js-cart-container-${productId}`);
+            if(container){
+                container.classList.remove('is-editing-quantity');
+            };
+            
+            
+        })
+     });
     
 
      
