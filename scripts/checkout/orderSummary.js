@@ -4,9 +4,9 @@ import { formatCurrency } from '../utils/money.js';
 import { updateCartQuantity } from '../amazon.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js';
+import { renderPaymentSummary } from './paymentSummary.js';
 
     export function renderOrderSummary () {    
-
 
     let cartSummaryHTML = '';
 
@@ -142,6 +142,8 @@ import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js'
                 const container = document.querySelector(`.js-cart-container-${productId}`);
                 container.remove();
                 updateCheckoutHeader(); 
+
+                renderPaymentSummary();
             });
         });
 
@@ -188,6 +190,7 @@ import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js'
                     const {productId, deliveryOptionId} = element.dataset;
                     updateDeliveryOption(productId, deliveryOptionId);
                     renderOrderSummary();
+                    renderPaymentSummary();
                 });
             });
 
