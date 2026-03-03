@@ -157,7 +157,9 @@ import { renderPaymentSummary } from './paymentSummary.js';
                 if(container){
                     container.classList.add('is-editing-quantity');
                 };
+                
             })
+            
         });
         
 
@@ -179,7 +181,7 @@ import { renderPaymentSummary } from './paymentSummary.js';
                 if(container){
                     container.classList.remove('is-editing-quantity');
                 };
-                
+                renderPaymentSummary();
                 
             })
         });
